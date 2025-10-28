@@ -1,0 +1,4 @@
+project_id = "snvgardkedupooihbpqy"
+
+[functions.magic-chat]
+verify_jwt = false

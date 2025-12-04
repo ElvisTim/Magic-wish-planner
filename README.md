@@ -1,73 +1,77 @@
-# Welcome to your Lovable project
+# Magic Wish Planner
 
-## Project info
+A magical Christmas experience platform where children can chat with Santa Claus and the Three Wise Men, creating their wish lists while parents maintain full control.
 
-**URL**: https://lovable.dev/projects/fba3ec4b-965e-42e2-b27c-8e31d2ad0619
+## Features
 
-## How can I edit this code?
+- 🎅 Interactive chat with Santa and the Three Wise Men
+- 📝 Automatic wishlist creation from conversations
+- 👨‍👩‍👧‍👦 Family management panel
+- 🎄 Magical Christmas-themed interface
+- 🔒 Privacy-focused (no personal data collection from children)
 
-There are several ways of editing your application.
+## Tech Stack
 
-**Use Lovable**
+- **Frontend**: React + TypeScript + Vite
+- **UI Components**: shadcn-ui + Tailwind CSS
+- **Backend**: Supabase (Database + Edge Functions)
+- **Payments**: Stripe integration
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/fba3ec4b-965e-42e2-b27c-8e31d2ad0619) and start prompting.
+## Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
+### Prerequisites
 
-**Use your preferred IDE**
+- Node.js 18+ and npm (or bun)
+- Supabase account
+- Stripe account (for payments)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+### Installation
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
+# Clone the repository
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Navigate to the project directory
+cd magic-wish-planner
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Install dependencies
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start the development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Environment Variables
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Create a `.env` file with the following variables:
 
-**Use GitHub Codespaces**
+```env
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Available Scripts
 
-## What technologies are used for this project?
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
 
-This project is built with:
+## Project Structure
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```
+src/
+├── components/     # Reusable UI components
+├── pages/          # Page components
+├── hooks/          # Custom React hooks
+├── lib/            # Utility functions
+└── integrations/   # External service integrations
+```
 
-## How can I deploy this project?
+## Deployment
 
-Simply open [Lovable](https://lovable.dev/projects/fba3ec4b-965e-42e2-b27c-8e31d2ad0619) and click on Share -> Publish.
+The project can be deployed to any static hosting service that supports Vite applications (Vercel, Netlify, etc.).
 
-## Can I connect a custom domain to my Lovable project?
+## License
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+All rights reserved.

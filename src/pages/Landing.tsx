@@ -34,7 +34,7 @@ const Landing = () => {
               <Sparkles className="w-16 h-16 text-white drop-shadow-lg" />
             </div>
             <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 drop-shadow-lg">
-              Tu asistente navideño inteligente 
+              Tu ayudante navideño mágico
             </h1>
             <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto drop-shadow-md">
               Papá Noel y los Reyes Magos hablan con tus peques, guardan su carta automáticamente y tú ves la lista real, sin caos.
@@ -109,7 +109,7 @@ const Landing = () => {
               <div className="relative h-48 overflow-hidden">
                 <img 
                   src="/Alert.jpg" 
-                  alt="Alertas Inteligentes - Notificaciones" 
+                  alt="Alertas Automáticas - Notificaciones" 
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
@@ -120,7 +120,7 @@ const Landing = () => {
               
               {/* Content Section */}
               <div className="p-6">
-                <h3 className="text-xl font-bold mb-3 text-center">Alertas Inteligentes</h3>
+                <h3 className="text-xl font-bold mb-3 text-center">Alertas Automáticas</h3>
                 <p className="text-center text-muted-foreground">
                   Pronto: alertas de precios y riesgo de agotarse
                 </p>

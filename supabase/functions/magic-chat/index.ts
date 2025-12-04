@@ -13,10 +13,10 @@ serve(async (req) => {
 
   try {
     const { message, character, childId } = await req.json();
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    const CHAT_API_KEY = Deno.env.get("CHAT_API_KEY");
     
-    if (!LOVABLE_API_KEY) {
-      throw new Error("LOVABLE_API_KEY not configured");
+    if (!CHAT_API_KEY) {
+      throw new Error("CHAT_API_KEY not configured");
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -47,11 +47,11 @@ REGLAS CRÍTICAS:
 - Responde breve, cálido, mágico
 - Termina invitando a contar otra idea`;
 
-    // Call Lovable AI
-    const aiResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    // Call third-party chat completion service
+    const magicResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        Authorization: `Bearer ${CHAT_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -63,14 +63,14 @@ REGLAS CRÍTICAS:
       }),
     });
 
-    if (!aiResponse.ok) {
-      const errorText = await aiResponse.text();
-      console.error("AI API error:", aiResponse.status, errorText);
-      throw new Error("AI service error");
+    if (!magicResponse.ok) {
+      const errorText = await magicResponse.text();
+      console.error("Character service error:", magicResponse.status, errorText);
+      throw new Error("Character service error");
     }
 
-    const aiData = await aiResponse.json();
-    const assistantMessage = aiData.choices[0].message.content;
+    const responseData = await magicResponse.json();
+    const assistantMessage = responseData.choices[0].message.content;
 
     // Detect wishes and create wishlist items
     let wishlistCreated = false;

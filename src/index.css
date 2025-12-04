@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Helper to force cursor visibility on pages that should show system pointer */
+.force-cursor-auto, .force-cursor-auto * {
+  cursor: auto !important;
+}
+
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
 All colors MUST be HSL.
 */
@@ -103,5 +108,256 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    /* Hide default cursor when animated cursor is active */
+    cursor: none;
   }
+}
+
+/* Performance optimizations for video and cursor animations */
+@layer utilities {
+  .video-container {
+    will-change: transform;
+    transform: translateZ(0);
+  }
+  
+  .cursor-container {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+  
+  /* Smooth transitions for cursor states */
+  .cursor-transition {
+    transition: transform 0.2s ease-out, scale 0.2s ease-out, rotate 0.2s ease-out;
+  }
+  
+  /* Optimize video rendering */
+  video {
+    will-change: auto;
+    transform: translateZ(0);
+  }
+  
+  /* Background image optimizations */
+  .bg-image-section {
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  /* Responsive background images */
+  @media (max-width: 768px) {
+    .bg-image-section {
+      background-attachment: scroll;
+    }
+  }
+  
+  /* Magical Christmas animations */
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.1); }
+  }
+
+  /* Santa door-opening entrance */
+  @keyframes santa-door-enter {
+    0% {
+      transform: translateX(40px) scaleX(0.2) scaleY(0.9);
+      transform-origin: right center;
+      opacity: 0;
+      filter: blur(2px);
+    }
+    60% {
+      transform: translateX(0) scaleX(1.05) scaleY(0.98);
+      opacity: 1;
+      filter: blur(0);
+    }
+    100% {
+      transform: translateX(0) scaleX(1) scaleY(1);
+      opacity: 1;
+    }
+  }
+
+  .santa-door {
+    animation: santa-door-enter 600ms ease-out;
+  }
+
+  @keyframes santa-fade-out {
+    0% {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+    }
+  }
+
+  .santa-fade-out {
+    animation: santa-fade-out 400ms ease-in forwards;
+  }
+
+  /* Row santa micro entrance */
+  @keyframes row-santa-enter {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .row-santa-enter { animation: row-santa-enter 180ms ease-out; }
+
+  /* Triangle form clip for onboarding */
+  .tri-form {
+    clip-path: polygon(0 0, 90% 0, 75% 100%, 0% 100%);
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes magical-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(220, 38, 38, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(220, 38, 38, 0.6); }
+  }
+  
+  .twinkle {
+    animation: twinkle 2s ease-in-out infinite;
+  }
+  
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .magical-glow {
+    animation: magical-glow 3s ease-in-out infinite;
+  }
+  
+  .magical-hover:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Story section animations */
+  .story-fade-in-left {
+    animation: fadeInLeft 1s ease-out forwards;
+  }
+  
+  .story-fade-in-right {
+    animation: fadeInRight 1s ease-out forwards;
+  }
+  
+  @keyframes fadeInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes fadeInRight {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes snowflake {
+    0% { 
+      transform: translateY(-100vh) rotate(0deg); 
+      opacity: 1; 
+    }
+    50% {
+      opacity: 0.8;
+    }
+    100% { 
+      transform: translateY(100vh) rotate(360deg); 
+      opacity: 0; 
+    }
+  }
+  
+  @keyframes snowflake-drift {
+    0% { 
+      transform: translateY(-100vh) translateX(0px) rotate(0deg); 
+      opacity: 1; 
+    }
+    25% {
+      transform: translateY(-50vh) translateX(20px) rotate(90deg);
+      opacity: 0.9;
+    }
+    50% {
+      transform: translateY(0vh) translateX(-10px) rotate(180deg);
+      opacity: 0.8;
+    }
+    75% {
+      transform: translateY(50vh) translateX(15px) rotate(270deg);
+      opacity: 0.6;
+    }
+    100% { 
+      transform: translateY(100vh) translateX(0px) rotate(360deg); 
+      opacity: 0; 
+    }
+  }
+  
+  @keyframes snow-particle {
+    0% { 
+      transform: translateY(-20px) translateX(0px);
+      opacity: 0.8;
+    }
+    50% {
+      transform: translateY(10px) translateX(5px);
+      opacity: 0.4;
+    }
+    100% { 
+      transform: translateY(20px) translateX(-5px);
+      opacity: 0;
+    }
+  }
+  
+  /* Enhanced snowflake animation */
+  .snowflake-enhanced {
+    animation: snowflake-drift 6s linear infinite;
+  }
+  
+  /* Snow particle animation */
+  .snow-particle {
+    animation: snow-particle 4s ease-in-out infinite;
+  }
+}
+
+/* Balloon-like triple bounce with lateral sway for decorative portraits */
+@keyframes balloon-bounce-3 {
+  0%   { transform: translate3d(0, 0, 0)           rotate(0deg)    scale(1, 1); }
+  14%  { transform: translate3d(-4px, -16px, 0)    rotate(-0.5deg) scale(1.008, 0.992); }
+  26%  { transform: translate3d(3px, -2px, 0)      rotate(0.4deg)  scale(0.996, 1.004); }
+  40%  { transform: translate3d(-3px, -10px, 0)    rotate(-0.35deg) scale(1.005, 0.995); }
+  52%  { transform: translate3d(2px, -1px, 0)      rotate(0.3deg)  scale(0.997, 1.003); }
+  66%  { transform: translate3d(-2px, -5px, 0)     rotate(-0.25deg) scale(1.003, 0.997); }
+  80%  { transform: translate3d(1px, 0, 0)         rotate(0.15deg)  scale(0.999, 1.001); }
+  100% { transform: translate3d(0, 0, 0)           rotate(0deg)    scale(1, 1); }
+}
+
+.balloon-bounce-3 {
+  animation: balloon-bounce-3 1.9s cubic-bezier(0.16, 0.84, 0.22, 1) both;
+  will-change: transform;
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .balloon-bounce-3 { animation: none; }
 }

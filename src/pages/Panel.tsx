@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { Gift, LogOut, MessageSquare } from "lucide-react";
+import AnimatedCursor from "@/components/AnimatedCursor";
 
 interface Child {
   id: string;
@@ -26,6 +27,7 @@ interface WishlistItem {
 const Panel = () => {
   const [children, setChildren] = useState<Child[]>([]);
   const [wishlistItems, setWishlistItems] = useState<WishlistItem[]>([]);
+  const [isGuest, setIsGuest] = useState(false);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -38,7 +40,15 @@ const Panel = () => {
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
-        navigate("/auth");
+        // Guest mode: load from localStorage
+        const stored = localStorage.getItem("guest_children");
+        const storedWishlist = localStorage.getItem("guest_wishlist");
+        const guestChildren: Child[] = stored ? JSON.parse(stored) : [];
+        const guestWishlist: WishlistItem[] = storedWishlist ? JSON.parse(storedWishlist) : [];
+        setChildren(guestChildren);
+        setWishlistItems(guestWishlist);
+        setIsGuest(true);
+        setLoading(false);
         return;
       }
 
@@ -49,7 +59,15 @@ const Panel = () => {
         .single();
 
       if (!familyData) {
-        navigate("/onboarding");
+        // Testing mode: fallback to guest data if available instead of redirecting
+        const stored = localStorage.getItem("guest_children");
+        const storedWishlist = localStorage.getItem("guest_wishlist");
+        const guestChildren: Child[] = stored ? JSON.parse(stored) : [];
+        const guestWishlist: WishlistItem[] = storedWishlist ? JSON.parse(storedWishlist) : [];
+        setChildren(guestChildren);
+        setWishlistItems(guestWishlist);
+        setIsGuest(true);
+        setLoading(false);
         return;
       }
 
@@ -79,6 +97,15 @@ const Panel = () => {
 
   const updateItemStatus = async (itemId: string, status: string) => {
     try {
+      if (isGuest) {
+        setWishlistItems((items) => {
+          const updated = items.map((item) => item.id === itemId ? { ...item, status } : item);
+          localStorage.setItem("guest_wishlist", JSON.stringify(updated));
+          return updated;
+        });
+        toast({ title: "Estado actualizado" });
+        return;
+      }
       const { error } = await supabase
         .from("wishlist_items")
         .update({ status })
@@ -104,6 +131,14 @@ const Panel = () => {
 
   const updateItemNote = async (itemId: string, notes_parent: string) => {
     try {
+      if (isGuest) {
+        setWishlistItems((items) => {
+          const updated = items.map((item) => item.id === itemId ? { ...item, notes_parent } : item);
+          localStorage.setItem("guest_wishlist", JSON.stringify(updated));
+          return updated;
+        });
+        return;
+      }
       const { error } = await supabase
         .from("wishlist_items")
         .update({ notes_parent })
@@ -139,7 +174,8 @@ const Panel = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-red-50">
+    <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-red-50 relative">
+      <AnimatedCursor />
       <div className="container mx-auto p-4 py-8">
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-3xl font-bold text-primary">Panel Familiar</h1>
